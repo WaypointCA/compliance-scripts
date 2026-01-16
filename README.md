@@ -117,7 +117,7 @@ Add the secrets scanner to your pipeline:
 
 MIT License - Use freely, attribution appreciated.
 
-GitHub: [github.com/waypointca-tech/compliance-scripts](https://github.com/waypointca-tech/compliance-scripts)
+GitHub: [github.com/WaypointCA/compliance-scripts](https://github.com/WaypointCA/compliance-scripts)
 
 ## About
 
