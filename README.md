@@ -13,10 +13,11 @@ Practical Python scripts for automating federal compliance evidence collection a
 | `03_audit_decorator.py` | Auto-log who did what when | AU-2, AU-3 (Audit Events) |
 | `04_secrets_scanner.py` | Find hardcoded secrets in code | SC-28 (Protection at Rest) |
 | `05_iam_auditor.py` | Audit IAM users against approved list | AC-2 (Account Management) |
+| `06_aws_security_audit.sh` | AWS multi-control quick audit (bash) | AC-2, AU-2, SC-7, SC-28, IA-5 |
 
 ## Prerequisites
 
-### For AWS Scripts (01, 05)
+### For AWS Scripts (01, 05, 06)
 
 1. Install AWS CLI:
    ```bash
@@ -37,7 +38,7 @@ Practical Python scripts for automating federal compliance evidence collection a
    # Enter your Access Key ID, Secret Access Key, region, and output format
    ```
 
-3. Install boto3:
+3. Install boto3 (for scripts 01 and 05; script 06 uses the AWS CLI directly):
    ```bash
    pip install boto3
    ```
@@ -95,6 +96,28 @@ python 04_secrets_scanner.py ./your-code-directory
 python 05_iam_auditor.py approved_users.json
 ```
 
+### AWS Security Audit (multi-control)
+```bash
+# Run against the default AWS profile
+./06_aws_security_audit.sh
+
+# Or specify a profile
+./06_aws_security_audit.sh production
+```
+
+Checks performed:
+- IAM users without MFA enabled
+- Root account access keys
+- Security groups with `0.0.0.0/0` ingress
+- S3 buckets missing a public access block
+- CloudTrail multi-region and log validation status
+- GuardDuty enablement
+- Unencrypted EBS volumes
+- Unencrypted RDS instances
+- IAM password policy configuration
+
+Read-only checks. No state is modified.
+
 ## CI/CD Integration
 
 Add the secrets scanner to your pipeline:
@@ -112,6 +135,7 @@ Add the secrets scanner to your pipeline:
 - **Audit decorator** - Does not log function arguments to avoid capturing sensitive data
 - **Secrets scanner** - Basic pattern matching; use alongside dedicated tools like trufflehog or git-secrets
 - **IAM auditor** - Requires read-only IAM permissions; use least-privilege credentials
+- **AWS security audit** - Read-only multi-service audit; output may include account-identifying info, redact before sharing
 
 ## License
 
