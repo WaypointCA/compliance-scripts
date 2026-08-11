@@ -162,9 +162,10 @@ GitHub: [github.com/WaypointCA/compliance-scripts](https://github.com/WaypointCA
 
 Built by [Waypoint Compliance Advisory](https://waypointca.com), a Service-Disabled Veteran-Owned Small Business providing cybersecurity compliance consulting for federal contractors.
 
-- CMMC 2.0 Assessments
-- FedRAMP Consulting
-- Security Assessments
-- Fractional CISO Services
+- AI Security & Governance
+- NIST 800-171 & DFARS Compliance
+- FedRAMP 20x Readiness
+- HIPAA Security Risk Assessments
+- Fractional vCISO Services
 
 Questions? [Book a free consultation](https://calendly.com/tech-waypointca/30min)
