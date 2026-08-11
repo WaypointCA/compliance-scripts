@@ -1,0 +1,9 @@
+{
+  "users": [
+    "admin",
+    "developer1",
+    "ci-service-account"
+  ],
+  "last_reviewed": "2026-08-11",
+  "reviewed_by": "security-team"
+}

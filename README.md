@@ -4,6 +4,21 @@
 
 Practical Python scripts for automating federal compliance evidence collection and security controls. Designed for defense contractors and organizations pursuing CMMC, FedRAMP, or NIST 800-171 compliance.
 
+## FedRAMP 20x KSI Toolkit
+
+The `ksi/` package is the newer, structured successor to the standalone scripts
+below. FedRAMP 20x has 3PAOs reviewing validation code rather than screenshots,
+so evidence now has to state what had to be true, what the system reported, and
+how to reproduce it. See **[README_KSI.md](README_KSI.md)**.
+
+```sh
+python3 -m ksi list
+python3 -m ksi run --system-id my-csp --approved-users ./approved_users.json
+```
+
+The standalone scripts still work and remain useful for one-off collection. Use
+the toolkit when the output has to survive an assessor.
+
 ## Scripts
 
 | Script | Purpose | NIST Control |
@@ -147,9 +162,10 @@ GitHub: [github.com/WaypointCA/compliance-scripts](https://github.com/WaypointCA
 
 Built by [Waypoint Compliance Advisory](https://waypointca.com), a Service-Disabled Veteran-Owned Small Business providing cybersecurity compliance consulting for federal contractors.
 
-- CMMC 2.0 Assessments
-- FedRAMP Consulting
-- Security Assessments
-- Fractional CISO Services
+- AI Security & Governance
+- NIST 800-171 & DFARS Compliance
+- FedRAMP 20x Readiness
+- HIPAA Security Risk Assessments
+- Fractional vCISO Services
 
 Questions? [Book a free consultation](https://calendly.com/tech-waypointca/30min)
